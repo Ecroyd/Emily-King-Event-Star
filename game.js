@@ -614,8 +614,10 @@ class Game {
             if (!this.gameOverTime) {
                 this.gameOverTime = Date.now();
                 this.allowRestart = false;
-                this.isHighScore(this.score).then(qualifies => {
-                    if (qualifies) this.showInitialsOverlay();
+                this.loadHighScores().then(() => {
+                    this.isHighScore(this.score).then(qualifies => {
+                        if (qualifies) this.showInitialsOverlay();
+                    });
                 });
             } else if (!this.waitingForInitials && Date.now() - this.gameOverTime > 1000) {
                 this.allowRestart = true;
